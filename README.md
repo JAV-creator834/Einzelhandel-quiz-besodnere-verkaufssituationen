@@ -1,0 +1,1 @@
+# Einzelhandel-quiz-besodnere-verkaufssituationen
