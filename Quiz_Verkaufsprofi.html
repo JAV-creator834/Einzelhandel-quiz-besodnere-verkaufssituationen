@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Verkaufsprofi-Test | LF10</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #C0392B;
+    --primary-dark: #962F22;
+    --primary-light: #FDEBEA;
+    --secondary: #2E75B6;
+    --secondary-light: #DEEBF7;
+    --accent: #27AE60;
+    --accent-light: #E2EFDA;
+    --warn: #E67E22;
+    --warn-light: #FCE4D6;
+    --purple: #8E44AD;
+    --purple-light: #EBE3F0;
+    --grey: #F2F2F2;
+    --grey-mid: #999999;
+    --text: #1F1F1F;
+    --bg: #FAFAFA;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-lg: 0 6px 24px rgba(0,0,0,0.12);
+    --radius: 12px;
+  }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: linear-gradient(135deg, #FDEBEA 0%, #DEEBF7 100%);
+    background-attachment: fixed;
+  }
+  .app {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+    min-height: 100vh;
+  }
+  @media (min-width: 768px) {
+    .app { padding: 32px 24px; }
+  }
+
+  /* Header */
+  .header {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-title {
+    font-size: 1.1rem;
+    color: var(--primary);
+    font-weight: bold;
+  }
+  .header-sub {
+    font-size: 0.85rem;
+    color: var(--grey-mid);
+    margin-top: 2px;
+  }
+  .score-pill {
+    background: var(--primary);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  /* Progress */
+  .progress {
+    background: white;
+    height: 8px;
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--secondary));
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 100px;
+  }
+
+  /* Cards */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 20px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 768px) {
+    .card { padding: 32px; margin-bottom: 24px; }
+  }
+
+  /* Start screen */
+  .start-screen {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .start-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+  }
+  .start-title {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  @media (min-width: 768px) {
+    .start-title { font-size: 2.4rem; }
+  }
+  .start-sub {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .start-info {
+    background: var(--secondary-light);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 20px auto;
+    text-align: left;
+    max-width: 500px;
+  }
+  .start-info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 0.95rem;
+  }
+  .start-info-row strong {
+    color: var(--secondary);
+    min-width: 100px;
+  }
+
+  /* Part header */
+  .part-header {
+    background: var(--secondary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    margin: -24px -20px 20px;
+    font-weight: bold;
+    font-size: 1.05rem;
+  }
+  @media (min-width: 768px) {
+    .part-header { margin: -32px -32px 24px; padding: 16px 32px; font-size: 1.15rem; }
+  }
+  .part-progress {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.85rem;
+    font-weight: normal;
+    margin-top: 2px;
+  }
+
+  /* Question */
+  .question {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  @media (min-width: 768px) { .question { font-size: 1.15rem; } }
+
+  /* Options (MC) */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    background: var(--grey);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.4;
+    font-family: inherit;
+    color: var(--text);
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option:hover:not(:disabled) {
+    background: var(--secondary-light);
+    border-color: var(--secondary);
+  }
+  .option:active:not(:disabled) { transform: scale(0.98); }
+  .option-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: white;
+    border-radius: 50%;
+    font-weight: bold;
+    flex-shrink: 0;
+    color: var(--secondary);
+    font-size: 0.9rem;
+  }
+  .option.selected {
+    background: var(--secondary-light);
+    border-color: var(--secondary);
+  }
+  .option.correct {
+    background: var(--accent-light);
+    border-color: var(--accent);
+  }
+  .option.correct .option-letter {
+    background: var(--accent);
+    color: white;
+  }
+  .option.wrong {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .option.wrong .option-letter {
+    background: var(--primary);
+    color: white;
+  }
+
+  /* True/False */
+  .tf-row {
+    background: var(--grey);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (min-width: 600px) {
+    .tf-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+    }
+  }
+  .tf-text {
+    flex: 1;
+    font-size: 0.98rem;
+    line-height: 1.4;
+  }
+  .tf-buttons { display: flex; gap: 8px; }
+  .tf-btn {
+    padding: 10px 18px;
+    border: 2px solid var(--grey-mid);
+    border-radius: 100px;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    min-width: 70px;
+  }
+  .tf-btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .tf-btn.true { color: var(--accent); }
+  .tf-btn.false { color: var(--primary); }
+  .tf-btn.selected.true { background: var(--accent); color: white; border-color: var(--accent); }
+  .tf-btn.selected.false { background: var(--primary); color: white; border-color: var(--primary); }
+  .tf-row.correct { background: var(--accent-light); }
+  .tf-row.wrong { background: var(--primary-light); }
+  .tf-feedback {
+    width: 100%;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--grey-mid);
+    font-style: italic;
+  }
+
+  /* Begriffe / Lücken */
+  .word-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--grey-mid);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-family: inherit;
+    background: white;
+    transition: all 0.2s;
+  }
+  .word-input:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(46,117,182,0.15);
+  }
+  .word-input.correct {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .word-input.wrong {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .word-feedback {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-top: 6px;
+    font-weight: bold;
+  }
+  .word-feedback.wrong-text { color: var(--primary); }
+  .word-clue {
+    background: var(--secondary-light);
+    border-left: 4px solid var(--secondary);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  /* Zuordnung */
+  .match-item {
+    background: var(--grey);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .match-text {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .match-select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--grey-mid);
+    border-radius: var(--radius);
+    background: white;
+    font-size: 1rem;
+    font-family: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%232E75B6' d='M5 8l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+    padding-right: 38px;
+  }
+  .match-select:focus {
+    outline: none;
+    border-color: var(--secondary);
+  }
+  .match-item.correct { background: var(--accent-light); }
+  .match-item.wrong { background: var(--primary-light); }
+  .match-item.correct .match-select { border-color: var(--accent); }
+  .match-item.wrong .match-select { border-color: var(--primary); }
+
+  /* Lückentext */
+  .gap-text {
+    line-height: 2.2;
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+  .gap-input {
+    display: inline-block;
+    border: none;
+    border-bottom: 2px solid var(--secondary);
+    background: transparent;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    min-width: 130px;
+    text-align: center;
+    color: var(--secondary);
+    font-weight: bold;
+  }
+  .gap-input:focus {
+    outline: none;
+    background: var(--secondary-light);
+    border-radius: 4px;
+  }
+  .gap-input.correct {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-light);
+    border-radius: 4px;
+  }
+  .gap-input.wrong {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: var(--primary-light);
+    border-radius: 4px;
+  }
+  .wordbox {
+    background: linear-gradient(135deg, #FFF2CC 0%, #FFE599 100%);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .wordbox-title {
+    font-weight: bold;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    text-decoration: none;
+    min-height: 48px;
+    box-shadow: var(--shadow);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  .btn-primary:disabled {
+    background: var(--grey-mid);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .btn-secondary {
+    background: white;
+    color: var(--secondary);
+    border: 2px solid var(--secondary);
+  }
+  .btn-secondary:hover { background: var(--secondary-light); }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  /* Result */
+  .result-icon {
+    font-size: 5rem;
+    margin-bottom: 12px;
+  }
+  .result-title {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    text-align: center;
+    font-weight: bold;
+  }
+  .result-score {
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin: 20px 0;
+    color: var(--primary);
+  }
+  @media (min-width: 768px) { .result-score { font-size: 4.5rem; } }
+  .result-score-max {
+    font-size: 0.4em;
+    color: var(--grey-mid);
+    font-weight: normal;
+  }
+  .result-note {
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    color: var(--secondary);
+    font-weight: bold;
+  }
+  .result-feedback {
+    background: var(--secondary-light);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 16px 0;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .result-breakdown {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 20px 0;
+  }
+  @media (min-width: 500px) {
+    .result-breakdown { grid-template-columns: repeat(2, 1fr); }
+  }
+  .breakdown-row {
+    background: var(--grey);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .breakdown-label { font-size: 0.95rem; }
+  .breakdown-value {
+    font-weight: bold;
+    background: white;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+  }
+
+  /* Helpers */
+  .hidden { display: none !important; }
+  .text-center { text-align: center; }
+  .mb-1 { margin-bottom: 12px; }
+  .mb-2 { margin-bottom: 20px; }
+
+  /* Animation */
+  @keyframes pop {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .card.animate-in { animation: pop 0.3s ease; }
+
+  /* Print */
+  @media print {
+    body { background: white; }
+    .actions, .header .score-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <div class="header-title">Verkaufsprofi-Test</div>
+      <div class="header-sub">Lernfeld 10 - Besondere Verkaufssituationen</div>
+    </div>
+    <div class="score-pill" id="scorePill">0 / 40 Punkte</div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="progressBar" style="width: 0%"></div></div>
+  <div id="content"></div>
+</div>
+
+<script>
+'use strict';
+
+// ============= QUIZ-DATEN =============
+const QUIZ = {
+  parts: [
+    {
+      id: 'A',
+      title: 'Teil A | Multiple Choice',
+      sub: 'Kreuze die richtige Antwort an. Pro richtige Antwort: 1 Punkt.',
+      questions: [
+        { q: 'Was bedeutet bei Hochbetrieb "Kunden verbinden"?', opts: [
+          'Den Kunden in den Lagerraum bringen.',
+          'Mit dem Kunden Blickkontakt aufnehmen und kurz signalisieren, dass man gleich für ihn da ist.',
+          'Telefonnummern austauschen.',
+          'Den Kunden zur Kasse begleiten.'
+        ], correct: 1 },
+        { q: 'Welche Regel gilt am Telefon besonders, weil der Kunde dich nicht sehen kann?', opts: [
+          'Die 55-38-7-Regel: Stimme und Worte werden noch wichtiger.',
+          'Die 80-20-Regel.',
+          'Die Drei-Sekunden-Regel.',
+          'Die Goldene Regel des Schweigens.'
+        ], correct: 0 },
+        { q: 'Welche Frage ist beim Geschenkverkauf am sinnvollsten?', opts: [
+          '"Was wollen Sie verschenken?"',
+          '"Wie viel Geld haben Sie dabei?"',
+          '"Zu welchem Anlass und für welche Person suchen Sie ein Geschenk?"',
+          '"Soll es teuer oder billig sein?"'
+        ], correct: 2 },
+        { q: 'Wie verhältst du dich, wenn ein Kunde 5 Minuten vor Ladenschluss noch ausgiebig beraten werden möchte?', opts: [
+          'Auf die Uhr zeigen und sagen: "In 5 Minuten ist Schluss!"',
+          'Höflich auf den Ladenschluss hinweisen und schnelle Beratung anbieten - bei ernsthaftem Kaufinteresse ggf. überziehen.',
+          'Das Licht ausmachen und die Türen abschließen.',
+          'Ihn ignorieren - er sieht ja, dass alle gehen.'
+        ], correct: 1 },
+        { q: 'Eine PASSIVE Begleitung erkennst du daran, dass die Person ...', opts: [
+          '... aktiv den Kauf unterstützt und Tipps gibt.',
+          '... laut diskutiert und Vorschläge macht.',
+          '... gelangweilt herumsteht oder drängelt zu gehen.',
+          '... selbst etwas kaufen möchte.'
+        ], correct: 2 },
+        { q: 'Was tust du, wenn während deines Verkaufsgesprächs das Telefon klingelt?', opts: [
+          'Ich ignoriere das Telefon - der Kunde vor mir hat Vorrang.',
+          'Ich gehe sofort ran und lasse den Kunden warten.',
+          'Ich bitte den Kunden höflich um Verständnis ("Entschuldigen Sie mich einen Moment") und gehe kurz ran.',
+          'Ich rufe einen Kollegen lautstark herbei.'
+        ], correct: 2 }
+      ]
+    },
+    {
+      id: 'B',
+      title: 'Teil B | Wahr oder falsch?',
+      sub: 'Wähle "wahr" oder "falsch". Pro richtige Antwort: 1 Punkt.',
+      type: 'tf',
+      questions: [
+        { q: 'Wenn ich beim Telefonieren lächle, kann der Kunde das hören.', correct: true,
+          info: 'Richtig - das Lächeln hört man in der Stimme!' },
+        { q: 'Bei Hochbetrieb ist es egal, in welcher Reihenfolge man die Kunden bedient - Hauptsache es geht schnell.', correct: false,
+          info: 'Falsch - Prioritäten setzen: Kasse > kurze Frage > Beratung.' },
+        { q: 'Beim Geschenkverkauf ist die direkte Frage "Was möchten Sie kaufen?" oft nicht zielführend, weil der Kunde es selbst nicht genau weiß.', correct: true,
+          info: 'Richtig - dafür gibt es die indirekte Bedarfsfeststellung.' },
+        { q: 'Wenn ich eine private schlechte Stimmung habe, ist das eine zulässige Begründung, kurz angebunden zu sein.', correct: false,
+          info: 'Falsch - private Stimmung NIE in den Verkauf tragen (Selbstbeherrschung).' },
+        { q: 'Kinder als Begleitung sollten ignoriert werden, da sie nichts kaufen.', correct: false,
+          info: 'Falsch - Kinder einbinden und altersgerecht beschäftigen.' },
+        { q: 'Es ist erlaubt, einem Kunden VOR LADENSCHLUSS höflich zu sagen: "Wir schließen in 10 Minuten - kann ich Ihnen schnell weiterhelfen?"', correct: true,
+          info: 'Richtig - höflicher Hinweis ist erlaubt und sogar hilfreich.' },
+        { q: 'Bei Streit zwischen Kunde und Begleitung sollte ich immer dem Kunden Recht geben.', correct: false,
+          info: 'Falsch - NIE Partei ergreifen, neutral bleiben.' }
+      ]
+    },
+    {
+      id: 'C',
+      title: 'Teil C | Begriffe-Rätsel',
+      sub: 'Errate die gesuchten Fachbegriffe. Pro Begriff: 2 Punkte.',
+      type: 'word',
+      questions: [
+        { clue: 'Beim Anrufen meldest du dich mit Gruß, Geschäftsname, eigenem Namen und Frage. Wie heißt dieser Vorgang?',
+          answers: ['begrüßung', 'begruessung', 'telefonbegrüßung', 'professionelle begrüßung'], points: 2 },
+        { clue: 'Geschmacksrichtungen können so unterschiedlich sein - ein Wort für das, was Kunde und Begleitung in der Umkleide manchmal haben?',
+          answers: ['streit', 'konflikt', 'meinungsverschiedenheit'], points: 2 },
+        { clue: 'Du fragst nicht den, der die Ware verwendet, sondern den, der sie kauft. Wie heißt diese Form der Bedarfsfeststellung?',
+          answers: ['indirekte bedarfsfeststellung', 'indirekt'], points: 2 },
+        { clue: 'Eine Sache, die das Verkaufsgespräch unterbricht (z. B. klingelndes Telefon, lauter Lieferant).',
+          answers: ['störung', 'unterbrechung'], points: 2 },
+        { clue: 'Das macht Lisa, wenn sie ruhig, freundlich und konzentriert bleibt - auch wenn der Tag stressig ist.',
+          answers: ['selbstbeherrschung', 'selbstkontrolle', 'professionalität'], points: 2 }
+      ]
+    },
+    {
+      id: 'D',
+      title: 'Teil D | Zuordnen',
+      sub: 'Welche Strategie passt zu welcher Situation? Wähle aus. Pro richtige Zuordnung: 1 Punkt.',
+      type: 'match',
+      situations: [
+        'Eine Kundin kommt 5 Minuten vor Ladenschluss herein und will sich umsehen.',
+        'Vier Kundinnen warten gleichzeitig auf Beratung.',
+        'Ein Mann sucht hektisch ein Geschenk für seine Frau zum Hochzeitstag.',
+        'Frau Burger ruft an und fragt nach einer bestimmten Bluse.',
+        'Ein Ehepaar streitet vor der Umkleide über die Farbe einer Jacke.',
+        'Während du berätst, klingelt das Telefon.'
+      ],
+      strategies: [
+        { id: 'A', text: 'Beide Partner einbinden, niemandem Recht geben, auf sachliche Argumente lenken.' },
+        { id: 'B', text: 'Höflich um Verständnis bitten, kurz ans Telefon - dann anknüpfen.' },
+        { id: 'C', text: 'Indirekte Bedarfsfeststellung: Anlass, Person, Budget abfragen.' },
+        { id: 'D', text: 'Mit klarer Begrüßung (Gruß-Geschäft-Name-Frage) annehmen, Stift und Papier griffbereit.' },
+        { id: 'E', text: 'Höflich auf Ladenschluss hinweisen, schnelle Beratung anbieten - kein Druck!' },
+        { id: 'F', text: 'Alle Kunden mit Blickkontakt verbinden, Prioritäten setzen, ggf. Kollegen rufen.' }
+      ],
+      correct: ['E', 'F', 'C', 'D', 'A', 'B']
+    },
+    {
+      id: 'E',
+      title: 'Teil E | Lückentext "Lisas neuer Tag"',
+      sub: 'Fülle die Lücken mit den passenden Begriffen. Pro Lücke: 1 Punkt.',
+      type: 'gap',
+      words: ['verbindet','Prioritäten','unterbricht','lächelt','Stift','Anlass','beider','Sachargument','Begleitung','Ladenschluss','höflich'],
+      template: [
+        'Heute ist Montag. Lisa kommt entspannt zur Arbeit. Als der erste Hochbetrieb einsetzt, ',
+        { gap: 'verbindet', hint: 'V________' },
+        ' sie alle wartenden Kunden mit einem freundlichen Blickkontakt. Sie setzt klar ',
+        { gap: 'Prioritäten', hint: 'P________' },
+        ': zuerst die Kasse, dann die kurze Frage, dann die Beratung. Als das Telefon klingelt, ',
+        { gap: 'unterbricht', hint: 'u________' },
+        ' Lisa höflich: "Entschuldigen Sie einen Moment." Sie greift zum Hörer, ',
+        { gap: 'lächelt', hint: 'l________' },
+        ' - das hört man! - und hat ',
+        { gap: 'Stift', hint: 'S________' },
+        ' und Papier bereit. Ein gestresster Kunde sucht ein Geschenk. Lisa fragt nach ',
+        { gap: 'Anlass', hint: 'A________' },
+        ', Person und Budget - das ist indirekte Bedarfsfeststellung. Ein Ehepaar streitet vor der Umkleide. Lisa ergreift nicht Partei, sondern lenkt das Gespräch auf ',
+        { gap: 'beider', hint: 'b________' },
+        ' Wünsche und ein ',
+        { gap: 'Sachargument', hint: 'S________' },
+        ': die Passform. Die ',
+        { gap: 'Begleitung', hint: 'B________' },
+        ' wird so wieder konstruktiv. Kurz vor ',
+        { gap: 'Ladenschluss', hint: 'L________' },
+        ' kommt noch ein Pärchen. Lisa weist freundlich und ',
+        { gap: 'höflich', hint: 'h________' },
+        ' darauf hin, dass das Geschäft bald schließt.'
+      ]
+    }
+  ]
+};
+
+// Maximale Punktzahl berechnen
+const MAX_POINTS = {
+  A: QUIZ.parts[0].questions.length,                    // 6
+  B: QUIZ.parts[1].questions.length,                    // 7
+  C: QUIZ.parts[2].questions.reduce((s,q)=>s+q.points,0), // 10
+  D: QUIZ.parts[3].correct.length,                      // 6
+  E: QUIZ.parts[4].words.length                         // 11
+};
+const TOTAL_MAX = Object.values(MAX_POINTS).reduce((a,b)=>a+b,0);  // 40
+
+// ============= STATE =============
+const state = {
+  step: 'start',           // start | A | B | C | D | E | result
+  scores: { A:0, B:0, C:0, D:0, E:0 },
+  done: { A:false, B:false, C:false, D:false, E:false }
+};
+
+const $content = document.getElementById('content');
+const $score = document.getElementById('scorePill');
+const $progress = document.getElementById('progressBar');
+
+function totalScore() {
+  return Object.values(state.scores).reduce((a,b)=>a+b,0);
+}
+
+function updateHeader() {
+  $score.textContent = totalScore() + ' / ' + TOTAL_MAX + ' Punkte';
+  const steps = ['start','A','B','C','D','E','result'];
+  const idx = steps.indexOf(state.step);
+  $progress.style.width = ((idx / (steps.length-1)) * 100) + '%';
+}
+
+function navigateTo(step) {
+  state.step = step;
+  updateHeader();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============= RENDER =============
+function render() {
+  $content.innerHTML = '';
+  if (state.step === 'start') renderStart();
+  else if (state.step === 'result') renderResult();
+  else renderPart(state.step);
+}
+
+function renderStart() {
+  const card = document.createElement('div');
+  card.className = 'card animate-in';
+  card.innerHTML = `
+    <div class="start-screen">
+      <div class="start-icon">🎯</div>
+      <div class="start-title">Verkaufsprofi-Test</div>
+      <div class="start-sub">Bist du fit für besondere Verkaufssituationen?</div>
+      <div class="start-info">
+        <div class="start-info-row"><strong>Teile:</strong> <span>5 (Multiple Choice, Wahr/Falsch, Begriffe, Zuordnen, Lücken)</span></div>
+        <div class="start-info-row"><strong>Punkte:</strong> <span>${TOTAL_MAX} Punkte insgesamt</span></div>
+        <div class="start-info-row"><strong>Zeit:</strong> <span>ca. 30 Minuten</span></div>
+        <div class="start-info-row"><strong>Hinweis:</strong> <span>Sofortige Auswertung nach jedem Teil</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="startQuiz()">Quiz starten →</button>
+      </div>
+    </div>
+  `;
+  $content.appendChild(card);
+}
+
+function renderPart(partId) {
+  const part = QUIZ.parts.find(p => p.id === partId);
+  const card = document.createElement('div');
+  card.className = 'card animate-in';
+  card.innerHTML = `<div class="part-header">${part.title}<div class="part-progress">${part.sub}</div></div>`;
+  $content.appendChild(card);
+
+  if (part.type === 'tf') renderTF(card, part);
+  else if (part.type === 'word') renderWord(card, part);
+  else if (part.type === 'match') renderMatch(card, part);
+  else if (part.type === 'gap') renderGap(card, part);
+  else renderMC(card, part);
+
+  if (state.done[partId]) {
+    const next = nextPartId(partId);
+    const btn = document.createElement('div');
+    btn.className = 'actions';
+    btn.innerHTML = `<button class="btn btn-primary" onclick="navigateTo('${next || 'result'}')">${next ? 'Weiter zu Teil ' + next : 'Zum Ergebnis →'}</button>`;
+    card.appendChild(btn);
+  } else {
+    const btn = document.createElement('div');
+    btn.className = 'actions';
+    btn.innerHTML = `<button class="btn btn-primary" id="submitBtn" onclick="submitPart('${partId}')" disabled>Antworten prüfen</button>`;
+    card.appendChild(btn);
+  }
+}
+
+function nextPartId(current) {
+  const order = ['A','B','C','D','E'];
+  const idx = order.indexOf(current);
+  return order[idx+1] || null;
+}
+
+// Multiple Choice
+function renderMC(card, part) {
+  state.tempAnswers = state.tempAnswers || {};
+  state.tempAnswers[part.id] = state.tempAnswers[part.id] || {};
+
+  part.questions.forEach((q, qi) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'mb-2';
+    wrap.innerHTML = `<div class="question">${qi+1}. ${q.q}</div>`;
+    const opts = document.createElement('div');
+    opts.className = 'options';
+    q.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      btn.innerHTML = `<span class="option-letter">${String.fromCharCode(65+oi)}</span><span>${opt}</span>`;
+      btn.dataset.q = qi; btn.dataset.o = oi;
+      btn.onclick = () => selectMC(part.id, qi, oi);
+      btn.disabled = state.done[part.id];
+      if (state.done[part.id]) {
+        if (oi === q.correct) btn.classList.add('correct');
+        else if (state.tempAnswers[part.id][qi] === oi) btn.classList.add('wrong');
+      } else if (state.tempAnswers[part.id][qi] === oi) {
+        btn.classList.add('selected');
+      }
+      opts.appendChild(btn);
+    });
+    wrap.appendChild(opts);
+    card.appendChild(wrap);
+  });
+  updateSubmitBtn(part);
+}
+
+function selectMC(partId, qi, oi) {
+  state.tempAnswers[partId][qi] = oi;
+  document.querySelectorAll(`button.option[data-q="${qi}"]`).forEach(b => b.classList.remove('selected'));
+  document.querySelector(`button.option[data-q="${qi}"][data-o="${oi}"]`).classList.add('selected');
+  const part = QUIZ.parts.find(p=>p.id===partId);
+  updateSubmitBtn(part);
+}
+
+// True/False
+function renderTF(card, part) {
+  state.tempAnswers = state.tempAnswers || {};
+  state.tempAnswers[part.id] = state.tempAnswers[part.id] || {};
+  part.questions.forEach((q, qi) => {
+    const row = document.createElement('div');
+    row.className = 'tf-row';
+    row.id = `tf-${qi}`;
+    const ans = state.tempAnswers[part.id][qi];
+    row.innerHTML = `
+      <div class="tf-text">${qi+1}. ${q.q}</div>
+      <div class="tf-buttons">
+        <button class="tf-btn true ${ans===true?'selected':''}" onclick="selectTF('${part.id}',${qi},true)" ${state.done[part.id]?'disabled':''}>wahr</button>
+        <button class="tf-btn false ${ans===false?'selected':''}" onclick="selectTF('${part.id}',${qi},false)" ${state.done[part.id]?'disabled':''}>falsch</button>
+      </div>
+    `;
+    if (state.done[part.id]) {
+      const isCorr = ans === q.correct;
+      row.classList.add(isCorr ? 'correct' : 'wrong');
+      const fb = document.createElement('div');
+      fb.className = 'tf-feedback';
+      fb.textContent = q.info;
+      row.appendChild(fb);
+    }
+    card.appendChild(row);
+  });
+  updateSubmitBtn(part);
+}
+
+function selectTF(partId, qi, val) {
+  state.tempAnswers[partId][qi] = val;
+  const row = document.getElementById(`tf-${qi}`);
+  row.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
+  row.querySelector(`.tf-btn.${val?'true':'false'}`).classList.add('selected');
+  const part = QUIZ.parts.find(p=>p.id===partId);
+  updateSubmitBtn(part);
+}
+
+// Begriffe (Wort eingeben)
+function renderWord(card, part) {
+  state.tempAnswers = state.tempAnswers || {};
+  state.tempAnswers[part.id] = state.tempAnswers[part.id] || {};
+  part.questions.forEach((q, qi) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'mb-2';
+    const v = state.tempAnswers[part.id][qi] || '';
+    let inputClass = 'word-input';
+    let feedback = '';
+    if (state.done[part.id]) {
+      const isCorr = q.answers.some(a => a.toLowerCase() === (v||'').trim().toLowerCase());
+      inputClass += isCorr ? ' correct' : ' wrong';
+      feedback = isCorr
+        ? `<div class="word-feedback">✓ Richtig (+${q.points} Punkte)</div>`
+        : `<div class="word-feedback wrong-text">✗ Richtig wäre: <strong>${q.answers[0]}</strong></div>`;
+    }
+    wrap.innerHTML = `
+      <div class="word-clue">${String.fromCharCode(65+qi)}) ${q.clue}</div>
+      <input type="text" class="${inputClass}" placeholder="Begriff eingeben ..." value="${v}" oninput="setWord('${part.id}',${qi},this.value)" ${state.done[part.id]?'disabled':''}>
+      ${feedback}
+    `;
+    card.appendChild(wrap);
+  });
+  updateSubmitBtn(part);
+}
+
+function setWord(partId, qi, val) {
+  state.tempAnswers[partId][qi] = val;
+  const part = QUIZ.parts.find(p=>p.id===partId);
+  updateSubmitBtn(part);
+}
+
+// Zuordnen
+function renderMatch(card, part) {
+  state.tempAnswers = state.tempAnswers || {};
+  state.tempAnswers[part.id] = state.tempAnswers[part.id] || {};
+
+  part.situations.forEach((sit, si) => {
+    const item = document.createElement('div');
+    item.className = 'match-item';
+    item.id = `match-${si}`;
+    const cur = state.tempAnswers[part.id][si] || '';
+
+    let optionsHtml = '<option value="">— wähle —</option>';
+    part.strategies.forEach(s => {
+      optionsHtml += `<option value="${s.id}" ${cur===s.id?'selected':''}>${s.id}) ${s.text}</option>`;
+    });
+
+    if (state.done[part.id]) {
+      const isCorr = cur === part.correct[si];
+      item.classList.add(isCorr ? 'correct' : 'wrong');
+    }
+
+    item.innerHTML = `
+      <div class="match-text"><strong>${si+1}.</strong> ${sit}</div>
+      <select class="match-select" onchange="setMatch('${part.id}',${si},this.value)" ${state.done[part.id]?'disabled':''}>${optionsHtml}</select>
+      ${state.done[part.id] && cur !== part.correct[si] ? `<div class="word-feedback wrong-text" style="margin-top:8px;">✗ Richtig wäre: <strong>${part.correct[si]}</strong></div>` : ''}
+      ${state.done[part.id] && cur === part.correct[si] ? `<div class="word-feedback" style="margin-top:8px;">✓ Richtig (+1 Punkt)</div>` : ''}
+    `;
+    card.appendChild(item);
+  });
+  updateSubmitBtn(part);
+}
+
+function setMatch(partId, si, val) {
+  state.tempAnswers[partId][si] = val;
+  const part = QUIZ.parts.find(p=>p.id===partId);
+  updateSubmitBtn(part);
+}
+
+// Lückentext
+function renderGap(card, part) {
+  state.tempAnswers = state.tempAnswers || {};
+  state.tempAnswers[part.id] = state.tempAnswers[part.id] || {};
+
+  // Wortbox anzeigen
+  const wb = document.createElement('div');
+  wb.className = 'wordbox';
+  wb.innerHTML = `<div class="wordbox-title">📦 Wortbox:</div>${part.words.join(' • ')}`;
+  card.appendChild(wb);
+
+  const textWrap = document.createElement('div');
+  textWrap.className = 'gap-text';
+  let gapIdx = 0;
+  part.template.forEach(piece => {
+    if (typeof piece === 'string') {
+      textWrap.appendChild(document.createTextNode(piece));
+    } else {
+      const idx = gapIdx;
+      const cur = state.tempAnswers[part.id][idx] || '';
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'gap-input';
+      input.placeholder = piece.hint;
+      input.value = cur;
+      input.oninput = (e) => setGap(part.id, idx, e.target.value);
+      input.dataset.idx = idx;
+      input.size = Math.max(piece.gap.length, 10);
+      if (state.done[part.id]) {
+        input.disabled = true;
+        const isCorr = (cur||'').trim().toLowerCase() === piece.gap.toLowerCase();
+        input.classList.add(isCorr ? 'correct' : 'wrong');
+        if (!isCorr) input.value = piece.gap + (cur ? ` (du: ${cur})` : '');
+      }
+      textWrap.appendChild(input);
+      gapIdx++;
+    }
+  });
+  card.appendChild(textWrap);
+  updateSubmitBtn(part);
+}
+
+function setGap(partId, idx, val) {
+  state.tempAnswers[partId][idx] = val;
+  const part = QUIZ.parts.find(p=>p.id===partId);
+  updateSubmitBtn(part);
+}
+
+// ============= SUBMIT-LOGIC =============
+function updateSubmitBtn(part) {
+  const btn = document.getElementById('submitBtn');
+  if (!btn) return;
+  if (state.done[part.id]) return;
+  const ans = state.tempAnswers[part.id] || {};
+  let answered = 0, total = 0;
+  if (part.type === 'gap') {
+    total = part.words.length;
+    for (let i = 0; i < total; i++) if (ans[i] && ans[i].trim()) answered++;
+  } else if (part.type === 'match') {
+    total = part.situations.length;
+    for (let i = 0; i < total; i++) if (ans[i]) answered++;
+  } else {
+    total = part.questions.length;
+    for (let i = 0; i < total; i++) if (ans[i] !== undefined && ans[i] !== '') answered++;
+  }
+  // Erlaube Submit auch wenn nicht alles ausgefüllt - aber zeige Hinweis
+  btn.disabled = answered === 0;
+  btn.textContent = answered < total ? `Antworten prüfen (${answered}/${total})` : 'Antworten prüfen ✓';
+}
+
+function submitPart(partId) {
+  const part = QUIZ.parts.find(p => p.id === partId);
+  let score = 0;
+  const ans = state.tempAnswers[partId] || {};
+
+  if (part.type === 'tf') {
+    part.questions.forEach((q,i) => { if (ans[i] === q.correct) score++; });
+  } else if (part.type === 'word') {
+    part.questions.forEach((q,i) => {
+      const v = (ans[i]||'').trim().toLowerCase();
+      if (q.answers.some(a => a.toLowerCase() === v)) score += q.points;
+    });
+  } else if (part.type === 'match') {
+    part.situations.forEach((_,i) => { if (ans[i] === part.correct[i]) score++; });
+  } else if (part.type === 'gap') {
+    let gi = 0;
+    part.template.forEach(piece => {
+      if (typeof piece === 'object') {
+        if ((ans[gi]||'').trim().toLowerCase() === piece.gap.toLowerCase()) score++;
+        gi++;
+      }
+    });
+  } else {
+    // MC
+    part.questions.forEach((q,i) => { if (ans[i] === q.correct) score++; });
+  }
+
+  state.scores[partId] = score;
+  state.done[partId] = true;
+  updateHeader();
+  render();
+}
+
+// ============= ERGEBNIS =============
+function renderResult() {
+  const total = totalScore();
+  const pct = Math.round((total / TOTAL_MAX) * 100);
+
+  let note, noteText, icon, feedback;
+  if (pct >= 92) { note = '1'; noteText = 'sehr gut'; icon = '🏆'; feedback = 'Hervorragend! Du bist ein wahrer Verkaufsprofi!'; }
+  else if (pct >= 81) { note = '2'; noteText = 'gut'; icon = '🥇'; feedback = 'Sehr gut! Du beherrschst die besonderen Verkaufssituationen souverän.'; }
+  else if (pct >= 67) { note = '3'; noteText = 'befriedigend'; icon = '👍'; feedback = 'Gute Basis! Schau dir die schwächeren Themen noch einmal an.'; }
+  else if (pct >= 50) { note = '4'; noteText = 'ausreichend'; icon = '💪'; feedback = 'Du hast einiges drauf - mit etwas mehr Übung wirst du sicher!'; }
+  else if (pct >= 30) { note = '5'; noteText = 'mangelhaft'; icon = '📚'; feedback = 'Wiederhole die Stationen und versuche es noch einmal!'; }
+  else { note = '6'; noteText = 'ungenügend'; icon = '🔁'; feedback = 'Kein Problem - die Stationen helfen dir, das Wissen aufzubauen!'; }
+
+  const card = document.createElement('div');
+  card.className = 'card animate-in';
+  card.innerHTML = `
+    <div class="text-center">
+      <div class="result-icon">${icon}</div>
+      <div class="result-title">Dein Ergebnis</div>
+      <div class="result-score">${total}<span class="result-score-max"> / ${TOTAL_MAX}</span></div>
+      <div class="result-note">Note: ${note} (${noteText}) • ${pct} %</div>
+      <div class="result-feedback">${feedback}</div>
+    </div>
+    <div class="result-breakdown">
+      <div class="breakdown-row"><span class="breakdown-label">Teil A • Multiple Choice</span><span class="breakdown-value">${state.scores.A} / ${MAX_POINTS.A}</span></div>
+      <div class="breakdown-row"><span class="breakdown-label">Teil B • Wahr / Falsch</span><span class="breakdown-value">${state.scores.B} / ${MAX_POINTS.B}</span></div>
+      <div class="breakdown-row"><span class="breakdown-label">Teil C • Begriffe</span><span class="breakdown-value">${state.scores.C} / ${MAX_POINTS.C}</span></div>
+      <div class="breakdown-row"><span class="breakdown-label">Teil D • Zuordnen</span><span class="breakdown-value">${state.scores.D} / ${MAX_POINTS.D}</span></div>
+      <div class="breakdown-row"><span class="breakdown-label">Teil E • Lückentext</span><span class="breakdown-value">${state.scores.E} / ${MAX_POINTS.E}</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="reviewAll()">Antworten ansehen</button>
+      <button class="btn btn-primary" onclick="resetQuiz()">Noch einmal starten</button>
+    </div>
+  `;
+  $content.appendChild(card);
+}
+
+function reviewAll() {
+  // springe zu Teil A in Review-Modus (alle Teile sind ja noch in state.done = true)
+  navigateTo('A');
+}
+
+function startQuiz() { navigateTo('A'); }
+
+function resetQuiz() {
+  state.scores = { A:0, B:0, C:0, D:0, E:0 };
+  state.done = { A:false, B:false, C:false, D:false, E:false };
+  state.tempAnswers = {};
+  navigateTo('start');
+}
+
+// Initial render
+render();
+updateHeader();
+</script>
+</body>
+</html>
